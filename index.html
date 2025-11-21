@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Micro-productivity tool for automatic task prioritization">
+    <title>Priority Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>
+                <span class="icon">📋</span>
+                Priority Task Manager
+            </h1>
+            <p class="subtitle">Smart task ranking based on urgency and importance</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Task Input Section -->
+            <section class="task-input-section">
+                <h2>Add New Task</h2>
+                <form id="taskForm" class="task-form">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle" placeholder="Enter your task..." required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskCategory">Category</label>
+                        <select id="taskCategory" required>
+                            <option value="Work">💼 Work</option>
+                            <option value="Personal">🏠 Personal</option>
+                            <option value="Urgent">🚨 Urgent</option>
+                            <option value="Long-term">🎯 Long-term</option>
+                        </select>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="form-group">
+                            <label for="urgencySlider">
+                                Urgency
+                                <span class="slider-value" id="urgencyValue">50</span>
+                            </label>
+                            <input type="range" id="urgencySlider" min="0" max="100" value="50"
+                                class="slider urgency-slider">
+                            <div class="slider-labels">
+                                <span>Can Wait</span>
+                                <span>Critical</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="importanceSlider">
+                                Importance
+                                <span class="slider-value" id="importanceValue">50</span>
+                            </label>
+                            <input type="range" id="importanceSlider" min="0" max="100" value="50"
+                                class="slider importance-slider">
+                            <div class="slider-labels">
+                                <span>Low Impact</span>
+                                <span>High Impact</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="priority-preview">
+                        <span class="preview-label">Priority Score:</span>
+                        <span class="preview-score" id="previewScore">50</span>
+                        <span class="preview-badge" id="previewBadge">Medium</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>➕</span>
+                        Add Task
+                    </button>
+                </form>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section class="dashboard-section">
+                <div class="dashboard-header">
+                    <h2>Task Dashboard</h2>
+                    <div class="dashboard-controls">
+                        <div class="sort-control">
+                            <label for="sortSelect">Sort by:</label>
+                            <select id="sortSelect" class="sort-dropdown">
+                                <option value="priority">📊 Priority</option>
+                                <option value="newest">🕐 Newest First</option>
+                                <option value="manual">✋ Manual Order</option>
+                            </select>
+                        </div>
+                        <div class="stats">
+                            <span class="stat-item">
+                                <span class="stat-label">Total:</span>
+                                <span class="stat-value" id="totalTasks">0</span>
+                            </span>
+                            <span class="stat-item">
+                                <span class="stat-label">High Priority:</span>
+                                <span class="stat-value" id="highPriorityCount">0</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task List -->
+                <div id="taskList" class="task-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task to get started!</p>
+                    </div>
+                </div>
+
+                <!-- Visualization Chart -->
+                <div class="chart-section">
+                    <h3>Priority Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color high"></span>
+                            <span>High (70-100)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color medium"></span>
+                            <span>Medium (40-69)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color low"></span>
+                            <span>Low (0-39)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
